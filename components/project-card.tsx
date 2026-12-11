@@ -1,14 +1,30 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, StackIcon, UserIcon } from "@phosphor-icons/react/dist/ssr";
+import { caseEvidence } from "@/lib/case-evidence";
 import { paymentMethods, type PortfolioProject } from "@/lib/portfolio-data";
 import { EvidenceFrame } from "@/components/evidence-frame";
 
 export function ProjectCard({ project, featured = false }: { project: PortfolioProject; featured?: boolean }) {
   const isPwa = project.slug === "pwa-payment";
+  const evidence = caseEvidence[project.slug];
+  const thumbnail = evidence?.desktop?.[0] ?? evidence?.mobile?.[0];
+  const [featuredEvidence] = project.evidence;
 
   return (
     <article className={`project-card${featured ? " project-card-featured" : ""}`}>
-      <EvidenceFrame label={project.evidence[0].label} aspectRatio={project.evidence[0].aspectRatio} />
+      {featured && featuredEvidence && (
+        <EvidenceFrame label={featuredEvidence.label} aspectRatio={featuredEvidence.aspectRatio} />
+      )}
+      {!featured && thumbnail && (
+        <Image
+          className="project-thumbnail"
+          src={thumbnail.src}
+          alt={thumbnail.alt}
+          width={thumbnail.width}
+          height={thumbnail.height}
+        />
+      )}
       <div className="project-card-body">
         <div className="project-heading">
           <p className="eyebrow">{project.category}</p>

@@ -13,6 +13,7 @@
   :root {
     --desktop-rule: #ddd1c7;
     --type-display: clamp(3rem, 3.86vw, 4.35rem);
+    --hero-top-space: clamp(1rem, 1.7vw, 1.75rem);
   }
 
   html { scroll-padding-top: 7rem; }
@@ -54,7 +55,7 @@
 
   .home-page .hero-copy {
     z-index: 2;
-    padding: clamp(1rem, 1.7vw, 1.75rem) 0 1.6rem;
+    padding: var(--hero-top-space) 0 1.6rem;
   }
 
   .home-page .role-pill {
