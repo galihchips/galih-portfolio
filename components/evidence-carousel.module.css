@@ -1,0 +1,98 @@
+.gallery {
+  min-width: 0;
+  margin-top: var(--space-4);
+}
+
+.gallery h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--type-section);
+  line-height: var(--line-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.mobile { display: none; }
+
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border: 1px solid #bcdad0;
+  border-radius: 1rem;
+  background: #fffdf8;
+}
+
+.track::-webkit-scrollbar { display: none; }
+.track[tabindex] { cursor: grab; user-select: none; }
+.track[data-dragging] { cursor: grabbing; scroll-snap-type: none; }
+
+.slide {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 3;
+  object-fit: contain;
+}
+
+.slide figcaption {
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid #d8e4dc;
+  color: var(--deep-teal);
+  font-size: var(--type-meta);
+  font-weight: 700;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--deep-teal);
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--deep-teal);
+  border-radius: .65rem;
+  background: transparent;
+  color: var(--deep-teal);
+  cursor: pointer;
+}
+
+.controls button:not([aria-disabled="true"]):hover { background: var(--mint); }
+.controls button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.controls svg { width: 1.25rem; height: 1.25rem; }
+.previous { transform: rotate(180deg); }
+
+.empty {
+  margin: 0;
+  padding: var(--space-4);
+  border: 1px dashed #8bbab1;
+  border-radius: 1rem;
+  color: var(--body);
+}
+
+@media (max-width: 780px) {
+  .desktop { display: none; }
+  .mobile { display: block; }
+  .mobile .track { width: min(100%, 26rem); margin-inline: auto; }
+  .mobile .slide img { aspect-ratio: 9 / 16; }
+}

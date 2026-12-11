@@ -1,0 +1,59 @@
+.scene {
+  position: relative;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-page="about"] img {
+    transform-origin: 50% 80%;
+    animation: settle .85s ease-out both;
+  }
+
+  .scene[data-page="home"]::after,
+  .scene[data-page="work"]::after,
+  .scene[data-page="contact"]::after {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+  }
+
+  .scene[data-page="home"]::after,
+  .scene[data-page="work"]::after {
+    width: 15%;
+    aspect-ratio: 1;
+    background: radial-gradient(ellipse, #edffce91, #70ffd433 45%, transparent 72%);
+    animation: glow 2.2s ease-in-out 2;
+  }
+
+  .scene[data-page="home"]::after { left: 69%; top: 17%; }
+  .scene[data-page="work"]::after { left: 65%; top: 49%; }
+
+  .scene[data-page="contact"]::after {
+    left: 51%;
+    top: 52%;
+    width: 2.6%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, #fff7ce 15%, #acf7d1 32%, transparent 72%);
+    animation: trail 2.3s ease-in-out 2;
+  }
+}
+
+@keyframes settle {
+  from { transform: translateY(6px) scale(.993); }
+  to { transform: none; }
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0; transform: scale(.82); }
+  50% { opacity: .85; transform: scale(1.08); }
+}
+
+@keyframes trail {
+  0% { opacity: 0; transform: translate(-50%, -50%); }
+  10% { opacity: .95; }
+  45% { transform: translate(240%, -395%); }
+  75% { opacity: .9; transform: translate(625%, -790%); }
+  100% { opacity: 0; transform: translate(875%, -980%); }
+}
