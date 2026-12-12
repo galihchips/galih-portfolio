@@ -19,6 +19,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <p className="eyebrow">Case study · {project.category}</p>
         <h1>{project.name}</h1>
         <p className="case-intro">{project.summary}</p>
+        {project.caseStudy.outcome && (
+          <aside className="case-copy-card case-outcome" aria-labelledby="case-outcome-title">
+            <h2 id="case-outcome-title">Outcome</h2>
+            <p>{project.caseStudy.outcome}</p>
+          </aside>
+        )}
         <ul className="tag-list" aria-label="Tech stack">
           {project.technologies.map((tag) => <li className="tag" key={tag}>{tag}</li>)}
         </ul>
