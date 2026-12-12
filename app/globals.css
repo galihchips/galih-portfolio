@@ -569,6 +569,8 @@ img, svg { max-width: 100%; }
 .case-copy-card { padding: 1.35rem; border-color: #bcdad0; background: rgba(255, 253, 249, .72); }
 .case-copy-card h2 { margin: 0 0 var(--space-2); font-size: var(--type-subhead); line-height: var(--line-heading); letter-spacing: var(--tracking-heading); }
 .case-copy-card li { font-size: var(--type-body); line-height: var(--line-body); }
+.case-outcome { margin-block: var(--space-4); }
+.case-outcome p { margin: 0; color: var(--body); font-size: var(--type-body); line-height: var(--line-body); }
 .case-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
 .illustrated-page-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .65fr); align-items: start; gap: 2rem; }
 .illustrated-page-hero .character-illustration { width: 100%; justify-self: end; background: none; }
